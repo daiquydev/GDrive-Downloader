@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GDrive Downloader</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <!-- ── Header ── -->
+  <header>
+    <div class="logo">
+      <span class="logo-icon">⬇</span>
+      <div style="display:flex; flex-direction:column; line-height: 1.1;">
+        <span class="logo-text">GDrive <strong>Downloader</strong></span>
+        <span style="font-size: 9px; color: var(--text3); font-weight: 500;">by Trần Đại Quý</span>
+      </div>
+    </div>
+    <div style="display:flex; align-items:center; gap:10px;">
+      <div id="queue-badge" class="queue-badge hidden">0</div>
+      <button id="btn-open-tab" title="Mở thành 1 Tab riêng để không bị tắt" style="background:none; border:none; cursor:pointer; color:#888; font-size:16px;">⛶</button>
+    </div>
+  </header>
+
+  <!-- ── Tabs ── -->
+  <nav class="tabs">
+    <button class="tab active" data-tab="download">⬇ Tải về</button>
+    <button class="tab" data-tab="queue">📋 Hàng đợi</button>
+    <button class="tab" data-tab="history">🕓 Lịch sử</button>
+  </nav>
+
+  <!-- ══════════════ TAB: DOWNLOAD ══════════════ -->
+  <section id="tab-download" class="tab-content active">
+
+    <!-- URL Input -->
+    <div class="field">
+      <label class="field-label">
+        <span>URL Google Drive</span>
+        <span id="url-type-badge" class="badge hidden"></span>
+      </label>
+      <div class="input-row">
+        <input id="drive-url" type="text" placeholder="https://drive.google.com/file/d/... hoặc /folders/..." autocomplete="off" />
+        <button id="btn-detect" class="btn-icon" title="Phát hiện loại URL">🔍</button>
+      </div>
+    </div>
+
+    <!-- Cookie Mode Toggle -->
+    <div class="field">
+      <label class="field-label">Cookie / Token</label>
+      <div class="mode-toggle">
+        <button id="mode-auto" class="mode-btn active">🔄 Tự động</button>
+        <button id="mode-manual" class="mode-btn">✏️ Thủ công</button>
+      </div>
+      <div id="auto-status" class="auto-status">
+        <span id="auto-status-icon">⏳</span>
+        <span id="auto-status-text">Chưa kết nối Drive</span>
+      </div>
+      <textarea id="manual-cookie" class="hidden" placeholder="Dán cookie hoặc token vào đây...&#10;Hỗ trợ: chuỗi cookie, JSON array, Netscape format" rows="3"></textarea>
+    </div>
+
+    <!-- Folder Preview -->
+    <div id="folder-preview" class="folder-preview hidden">
+      <div class="folder-header">
+        <span id="folder-count"></span>
+        <button id="btn-select-all" class="btn-text">Chọn tất cả</button>
+      </div>
+      <div id="folder-list" class="folder-list"></div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="action-row" style="flex-wrap: wrap;">
+      <button id="btn-scan" class="btn-secondary hidden">🔍 Scan Folder</button>
+      <button id="btn-download" class="btn-primary">⬇ Tải thường</button>
+      <button id="btn-download-fast" class="btn-primary" style="background: linear-gradient(135deg, #f59e0b, #ef4444); display: none;">⚡ Tải SIÊU TỐC (x10)</button>
+    </div>
+
+    <!-- Status -->
+    <div id="status-msg" class="status-msg hidden"></div>
+
+    <!-- Active Downloads -->
+    <div id="active-downloads" class="downloads-list"></div>
+  </section>
+
+  <!-- ══════════════ TAB: QUEUE ══════════════ -->
+  <section id="tab-queue" class="tab-content hidden">
+    <div class="queue-header">
+      <div class="queue-stats">
+        <span class="stat"><span id="q-active">0</span> đang tải</span>
+        <span class="stat"><span id="q-pending">0</span> chờ</span>
+        <span class="stat"><span id="q-done">0</span> xong</span>
+      </div>
+      <button id="btn-cancel-all" class="btn-danger-sm">✕ Hủy tất cả</button>
+    </div>
+    <div id="queue-list" class="downloads-list"></div>
+    <div id="queue-empty" class="empty-state">Hàng đợi trống</div>
+  </section>
+
+  <!-- ══════════════ TAB: HISTORY ══════════════ -->
+  <section id="tab-history" class="tab-content hidden">
+    <div class="history-toolbar">
+      <span id="history-count" class="history-count">0 file</span>
+      <button id="btn-clear-history" class="btn-text">Xóa</button>
+    </div>
+    <div id="history-list" class="history-list"></div>
+    <div id="history-empty" class="empty-state">Chưa có lịch sử tải</div>
+  </section>
+
+  <script src="popup.js"></script>
+</body>
+</html>
